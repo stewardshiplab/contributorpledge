@@ -378,6 +378,17 @@ nav {
 #guidelines {
     margin-top: 40px;
     margin-bottom: 60px;
+    blockquote {
+        margin: 0;
+        font-size: var(--font-size-s);
+        line-height: var(--line-height-s);
+        strong {
+            font-variant-caps: small-caps;
+            font-feature-settings: "smcp";
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+    }
 }
 
 #sign {
