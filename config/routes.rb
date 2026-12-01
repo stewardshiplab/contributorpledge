@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  get "privacy-policy", to: "static_pages#privacy-policy", as: :privacy_policy
+  get "cookie-policy", to: "static_pages#cookie-policy", as: :cookie_policy
   root "pledge_versions#current"
   get "github-app", to: "github_app#show", as: :github_app
   post "webhooks/github", to: "github_webhooks#create", as: :github_webhook
