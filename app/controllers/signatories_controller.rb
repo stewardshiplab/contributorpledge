@@ -2,6 +2,7 @@ class SignatoriesController < ApplicationController
   def index
     @page = params[:page].to_s.to_i.clamp(1, 10_000_000)
     rows = Signature.page(@page).preload(:pledge_version, user: :verified_identities).to_a
+    @n_signatures = rows.length
     @signatures = rows.first(50)
     @next_page = @page + 1 if rows.size > 50
     respond_to do |format|

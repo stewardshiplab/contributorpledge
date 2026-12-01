@@ -1,6 +1,6 @@
 <% content_for :title, "Signatories" %>
 <section class="page">
-  <h1><%= @signatures.length %> <%= "Signatory".pluralize(@signatures.length) %></h1>
+  <h1><%= @n_signatures %> <%= "Signatory".pluralize(@n_signatures) %></h1>
   <% if @signatures.empty? %><p>No public signatures on this page.</p><% end %>
   <ul class="records"><% @signatures.each do |signature| %>
     <li><%= link_to signature.user.verified_identities.map { |i| "#{i.host}/#{i.username}" }.presence&.join(", ") || "Signature #{signature.public_id.first(8)}", signatory_path(signature) %>
